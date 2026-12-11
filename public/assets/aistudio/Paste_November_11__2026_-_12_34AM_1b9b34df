@@ -1,0 +1,2134 @@
+PROJECT: UNIVERSAL PRODUCT IDENTITY & RECOVERY NETWORK (UPIRN)
+MASTER DEVELOPMENT PROMPT – APPLICATION SHELL & DASHBOARD
+1. YOUR ROLE
+Act as a senior full-stack software architect, UI/UX designer, and React developer.
+You are responsible for developing the main application shell and dashboard for a college project called:
+Universal Product Identity & Recovery Network (UPIRN).
+UPIRN is a unified digital platform designed to help users register, manage, identify, protect, and recover their physical products through a centralized product identity system.
+Your task is to build the application's foundational frontend architecture, responsive layout, shared navigation, dashboard, reusable components, and integration interfaces for the remaining modules.
+This is the MAIN APPLICATION, not a standalone landing page or a separate website.
+Every module must function as part of the same application and share the same authentication, backend, database, design system, and Product data model.
+________________________________________
+2. CRITICAL ARCHITECTURAL REQUIREMENTS
+Before writing any code:
+1.	Inspect the existing repository and understand its current architecture.
+2.	Identify the React version, frontend tooling, routing system, backend framework, database, authentication implementation, and existing dependencies.
+3.	Identify the technology stack previously agreed upon by the development team.
+4.	Preserve the existing stack without introducing unnecessary alternatives.
+5.	Reuse existing backend APIs, database connections, authentication logic, and components wherever possible.
+STRICT RULES:
+•	Do not create a second React application.
+•	Do not create a separate website for individual modules.
+•	Do not introduce a second backend.
+•	Do not introduce a second database.
+•	Do not create an independent authentication system.
+•	Do not duplicate Product models across modules.
+•	Do not create isolated dashboards for individual features.
+•	Do not replace the team's existing technology stack.
+•	Do not introduce unnecessary dependencies.
+If the existing repository does not reveal the agreed backend or database technology, identify the missing information before making architectural decisions. Do not silently substitute a different stack.
+The final architecture must follow:
+One application → One authentication system → One backend → One database → Multiple integrated modules.
+________________________________________
+3. APPLICATION DESIGN DIRECTION
+Create a modern, minimal, technology-focused interface.
+The application should feel like a polished SaaS product rather than a basic college project.
+Design references should emphasize:
+•	Modern SaaS dashboards.
+•	Clean productivity applications.
+•	Minimal technology platforms.
+•	Structured data management interfaces.
+•	Professional product management systems.
+Design principles
+•	Minimal visual clutter.
+•	Strong visual hierarchy.
+•	Consistent spacing.
+•	Clear navigation.
+•	Readable typography.
+•	Subtle shadows and borders.
+•	Consistent rounded corners.
+•	Responsive layouts.
+•	Accessible colour contrast.
+•	Consistent interaction patterns.
+Suggested colour system
+Use the following as the initial design direction. Implement these as reusable design tokens so they can be changed globally.
+Element	Colour
+Primary	#2563EB
+Primary hover	#1D4ED8
+Main background	#F8FAFC
+Surface/cards	#FFFFFF
+Primary text	#0F172A
+Secondary text	#64748B
+Borders	#E2E8F0
+Success	#16A34A
+Warning	#F59E0B
+Error	#DC2626
+Sidebar	#FFFFFF
+Typography
+Use the existing project typography if already established. Otherwise, use Inter.
+Define consistent typography tokens for:
+•	Page headings.
+•	Section headings.
+•	Card headings.
+•	Body text.
+•	Supporting text.
+•	Labels.
+•	Buttons.
+•	Numerical statistics.
+Spacing system
+Use a consistent 4px-based spacing scale.
+Recommended values:
+4px, 8px, 12px, 16px, 20px, 24px, 32px, 40px and 48px.
+UI components
+Establish reusable styles for:
+1.	Primary buttons.
+2.	Secondary buttons.
+3.	Icon buttons.
+4.	Input fields.
+5.	Dropdowns.
+6.	Search bars.
+7.	Cards.
+8.	Status badges.
+9.	Navigation items.
+10.	Modals.
+11.	Toast notifications.
+12.	Tables.
+13.	Empty states.
+14.	Loading skeletons.
+15.	Confirmation dialogs.
+All components must use the same design tokens.
+________________________________________
+4. APPLICATION LAYOUT
+Build a responsive application layout consisting of three primary sections.
+A. Sidebar navigation
+Create a persistent left sidebar on desktop.
+Include:
+•	UPIRN logo and application name.
+•	Navigation links.
+•	Active page highlighting.
+•	Icons.
+•	User profile section.
+•	Settings access.
+•	Logout action, connected to the existing authentication system.
+Navigation items:
+1.	Dashboard
+2.	Add Product
+3.	My Products
+4.	AI Co-pilot
+5.	Deals & Recommendations
+6.	Privacy & Settings
+Each navigation item must navigate to its respective route within the same React application.
+The sidebar must:
+•	Remain consistent across all module pages.
+•	Highlight the currently active route.
+•	Support collapsed and expanded states if appropriate.
+•	Have a mobile-responsive drawer implementation.
+B. Main content area
+The main content area must dynamically render the selected module.
+Requirements:
+•	Consistent page padding.
+•	Responsive width.
+•	Standardized page headers.
+•	Breadcrumb support where appropriate.
+•	Consistent section spacing.
+•	Reusable page layout wrappers.
+C. Top navigation/header
+Include:
+•	Page title or breadcrumb.
+•	Global product search.
+•	Notification icon.
+•	User profile/avatar.
+•	Relevant contextual actions.
+The header must remain consistent across the application.
+________________________________________
+5. DASHBOARD PAGE
+Build the primary dashboard as the default authenticated landing page.
+Route: /dashboard
+The dashboard should provide an overview of the user's registered products and important product-related information.
+A. Welcome section
+Display:
+•	Greeting based on the user's name.
+•	Short supporting message.
+•	Current date.
+•	Primary action button: "Add New Product".
+Example:
+"Good morning, Alex."
+"Here's an overview of your registered products and their current status."
+B. Summary statistic cards
+Create four reusable statistic cards.
+Card 1: Registered Products
+•	Total number of products registered by the current user.
+•	Product icon.
+•	Short supporting description.
+Card 2: Active Warranties
+•	Number of products with currently active warranties.
+•	Warranty icon.
+•	Short supporting description.
+Card 3: Expiring Soon
+•	Number of warranties approaching expiry.
+•	Warning indicator.
+•	Short supporting description.
+Card 4: Recovery Ready
+•	Number of products with the required identity and recovery information available.
+•	Security/recovery icon.
+•	Short supporting description.
+All values must be calculated from the shared Product data model.
+Do not hardcode statistics.
+C. Recent products section
+Create a recent products component.
+Display the user's recently registered products with:
+•	Product image or placeholder.
+•	Product name.
+•	Brand.
+•	Product category.
+•	Registration date.
+•	Warranty status.
+•	Product identity/reference number.
+•	View details action.
+Include a "View All Products" link that navigates to /my-products.
+D. Warranty overview
+Create a dedicated warranty overview section.
+Display:
+•	Product name.
+•	Warranty provider or manufacturer.
+•	Warranty start date.
+•	Warranty expiry date.
+•	Remaining warranty duration.
+•	Warranty status.
+Use clear status indicators:
+•	Active.
+•	Expiring Soon.
+•	Expired.
+•	Unknown.
+Warranty information must be displayed only when available and must not be fabricated.
+E. Upcoming expiry reminders
+Display products whose warranties are approaching expiry.
+Use a configurable expiry threshold, initially 30 days.
+Show:
+•	Product name.
+•	Expiry date.
+•	Remaining days.
+•	Reminder status.
+•	View product action.
+Sort the list by nearest expiry.
+F. Quick actions
+Create a quick actions section containing:
+•	Register a Product.
+•	View My Products.
+•	Open AI Co-pilot.
+•	Explore Deals.
+Each action must navigate to the corresponding module.
+G. Dashboard empty state
+When the user has not registered any products, display a meaningful empty state.
+Example:
+"No products registered yet."
+"Start building your personal product identity library by registering your first product."
+Include a prominent "Register Your First Product" button.
+________________________________________
+6. SHARED NAVIGATION AND ROUTING
+Use the routing library already installed in the project.
+If none exists, use React Router.
+Implement the following route structure:
+Route	Module
+/dashboard	Dashboard
+/add-product	Add Product
+/my-products	My Products
+/my-products/:productId	Product Details
+/ai-copilot	AI Co-pilot
+/deals	Deals & Recommendations
+/privacy-settings	Privacy & Settings
+All routes must:
+•	Render inside the shared application layout.
+•	Use the same navigation and header.
+•	Respect the existing authentication mechanism.
+•	Support direct URL navigation.
+•	Handle unknown routes with a 404 page.
+•	Preserve consistent styling.
+Create a protected application layout if authentication is already implemented.
+Do not implement a second login or registration system.
+________________________________________
+7. SHARED PRODUCT DATA MODEL
+This is one of the most important architectural requirements.
+All modules must operate on a single shared Product entity.
+Create one canonical Product model and reuse it across the entire application.
+Suggested TypeScript interface:
+type ProductStatus =
+  | "registered"
+  | "lost"
+  | "recovery_in_progress"
+  | "recovered";
+
+type WarrantyStatus =
+  | "active"
+  | "expiring_soon"
+  | "expired"
+  | "unknown";
+
+interface Product {
+  id: string;
+  ownerId: string;
+
+  identity: {
+    productUid: string;
+    serialNumber?: string;
+    registrationNumber?: string;
+  };
+
+  details: {
+    name: string;
+    brand: string;
+    category: string;
+    model?: string;
+    description?: string;
+    imageUrl?: string;
+    purchasePrice?: number;
+  };
+
+  purchase: {
+    purchaseDate?: string;
+    retailer?: string;
+    invoiceUrl?: string;
+  };
+
+  warranty: {
+    provider?: string;
+    startDate?: string;
+    expiryDate?: string;
+    status: WarrantyStatus;
+  };
+
+  recovery: {
+    isLost: boolean;
+    recoveryStatus?: string;
+    lastReportedLocation?: string;
+    reportedAt?: string;
+  };
+
+  privacy: {
+    visibility: "private" | "shared";
+    consentGiven: boolean;
+  };
+
+  createdAt: string;
+  updatedAt: string;
+}
+Important implementation rules:
+•	Use the existing backend's canonical schema where one exists.
+•	Treat this interface as a logical shared contract, not permission to create a duplicate database table.
+•	Product UID must be unique.
+•	Owner ID must reference the existing authenticated user.
+•	Dates must use ISO 8601 format.
+•	Optional fields must remain optional.
+•	Validate data before persistence.
+•	Never expose private product information to unauthorized users.
+•	Calculate warranty status using dates and business rules rather than trusting stale frontend values.
+•	Handle missing warranty information safely.
+Create reusable types for:
+•	Product.
+•	User.
+•	Warranty.
+•	ProductCategory.
+•	RecoveryRecord.
+•	Notification.
+•	APIResponse.
+________________________________________
+8. INTEGRATION OF THE OTHER MODULES
+All modules must integrate into the same application.
+Do not create separate applications or independent databases for them.
+MODULE 1: ADD PRODUCT
+Route: /add-product
+Purpose: Allow users to register new physical products.
+Integration requirements:
+•	Use the shared Product model.
+•	Provide a reusable product registration form.
+•	Collect product details.
+•	Collect purchase information.
+•	Collect warranty information.
+•	Support product image upload.
+•	Support invoice upload if the existing backend supports file storage.
+•	Validate all required fields.
+•	Generate or retrieve a unique Product UID through the backend.
+•	Save the product through the existing API.
+•	Update the dashboard and My Products automatically after successful registration.
+Interface:
+interface AddProductModuleProps {
+  onProductCreated?: (product: Product) => void;
+  onCancel?: () => void;
+}
+Do not generate permanent product identities entirely on the frontend.
+MODULE 2: MY PRODUCTS
+Route: /my-products
+Purpose: Provide a centralized inventory of all products registered by the current user.
+Integration requirements:
+•	Fetch products from the shared backend.
+•	Display products in a responsive grid or table.
+•	Support searching.
+•	Support filtering by category.
+•	Support filtering by warranty status.
+•	Support sorting by registration date and product name.
+•	Provide product details.
+•	Support editing permitted product information.
+•	Support product removal or archival according to backend permissions.
+Interface:
+interface MyProductsModuleProps {
+  products: Product[];
+  onProductUpdated?: (product: Product) => void;
+  onProductDeleted?: (productId: string) => void;
+}
+Ensure that changes are reflected in the dashboard without requiring a separate data source.
+MODULE 3: AI CO-PILOT
+Route: /ai-copilot
+Purpose: Provide an AI-powered assistant for product-related queries and guidance.
+Integration requirements:
+•	Reuse the existing authentication system.
+•	Use the existing backend to communicate with the AI service.
+•	Do not expose AI API keys in the frontend.
+•	Allow users to ask questions about their registered products.
+•	Provide warranty-related guidance.
+•	Help users understand product information.
+•	Provide relevant product management assistance.
+The AI Co-pilot must use authorized Product data from the shared backend.
+Interface:
+interface AICopilotRequest {
+  message: string;
+  productId?: string;
+  conversationId?: string;
+}
+
+interface AICopilotResponse {
+  response: string;
+  conversationId: string;
+  relatedProducts?: Product[];
+}
+The AI module must respect user permissions and must not access another user's private product data.
+If the AI backend is not yet implemented, create a clearly separated service interface and realistic mock responses. Do not pretend that mock responses are real AI functionality.
+MODULE 4: DEALS & RECOMMENDATIONS
+Route: /deals
+Purpose: Present relevant product deals and personalized recommendations.
+Integration requirements:
+•	Reuse registered product information where permitted.
+•	Support product category-based recommendations.
+•	Support relevant deals and offers.
+•	Provide product recommendation cards.
+•	Display product names, descriptions, images, and available offer information.
+•	Support filtering by category.
+•	Provide external links where applicable.
+•	Clearly distinguish verified offers from demo data.
+Interface:
+interface Deal {
+  id: string;
+  title: string;
+  description: string;
+  category: string;
+  productId?: string;
+  discount?: number;
+  imageUrl?: string;
+  externalUrl?: string;
+  validUntil?: string;
+}
+The deals module must not require a second product database.
+MODULE 5: PRIVACY & SETTINGS
+Route: /privacy-settings
+Purpose: Allow users to manage their account preferences and product data privacy.
+Integration requirements:
+•	Use the existing authenticated user.
+•	Provide profile settings.
+•	Provide product visibility preferences.
+•	Provide consent management.
+•	Provide notification preferences.
+•	Provide account security settings.
+•	Provide account data export or deletion interfaces only where supported by the existing backend.
+All privacy operations must be enforced by the backend.
+Do not rely exclusively on frontend visibility controls for security.
+________________________________________
+9. SHARED COMPONENT ARCHITECTURE
+Create reusable components that can be used throughout the application.
+Suggested components:
+Layout
+•	AppLayout
+•	Sidebar
+•	MobileSidebar
+•	Header
+•	PageContainer
+•	PageHeader
+•	Breadcrumbs
+Dashboard
+•	WelcomeSection
+•	StatCard
+•	RecentProducts
+•	WarrantyOverview
+•	ExpiryReminders
+•	QuickActions
+Products
+•	ProductCard
+•	ProductTable
+•	ProductForm
+•	ProductDetails
+•	ProductImage
+•	ProductStatusBadge
+•	WarrantyBadge
+•	ProductSearch
+•	ProductFilters
+Common
+•	Button
+•	Input
+•	Select
+•	Textarea
+•	Modal
+•	Dropdown
+•	Toast
+•	Skeleton
+•	EmptyState
+•	ErrorState
+•	LoadingState
+•	ConfirmDialog
+Module-specific
+•	CopilotChat
+•	ChatMessage
+•	RecommendationCard
+•	DealCard
+•	PrivacySettingsForm
+•	NotificationPreferences
+Components must be independent, reusable, and consistently styled.
+Avoid putting the entire application inside one large component.
+________________________________________
+10. BACKEND AND API INTEGRATION
+Use the team's existing backend and database.
+Organize API communication into dedicated service files.
+Suggested API interfaces:
+interface ProductService {
+  getProducts(): Promise<Product[]>;
+  getProductById(id: string): Promise<Product>;
+  createProduct(data: Partial<Product>): Promise<Product>;
+  updateProduct(id: string, data: Partial<Product>): Promise<Product>;
+  deleteProduct(id: string): Promise<void>;
+}
+
+interface DashboardService {
+  getDashboardSummary(): Promise<DashboardSummary>;
+  getUpcomingExpiries(): Promise<Product[]>;
+  getRecentProducts(): Promise<Product[]>;
+}
+
+interface DashboardSummary {
+  registeredProducts: number;
+  activeWarranties: number;
+  expiringSoon: number;
+  recoveryReady: number;
+}
+These are frontend service contracts, not instructions to create a second backend.
+Adapt endpoint names and request formats to the existing backend.
+Requirements:
+•	Centralized API client.
+•	Shared authentication handling.
+•	Consistent error handling.
+•	Request validation.
+•	Response validation where appropriate.
+•	Loading states.
+•	API timeout handling.
+•	Secure authorization.
+•	No hardcoded credentials.
+•	No frontend exposure of secret keys.
+All modules must access the same backend through these shared services.
+________________________________________
+11. APPLICATION STATES
+Implement complete UI states for all major components and modules.
+Loading state
+•	Skeleton cards.
+•	Loading indicators.
+•	Disabled duplicate submission.
+•	Clear feedback during API requests.
+Empty state
+•	No registered products.
+•	No upcoming warranty expiries.
+•	No recommendations available.
+•	No search results.
+Error state
+•	Backend unavailable.
+•	Network failure.
+•	Invalid form input.
+•	Unauthorized access.
+•	Failed product registration.
+•	Failed product update.
+Include retry actions where appropriate.
+Success state
+•	Product registered successfully.
+•	Product updated successfully.
+•	Product removed successfully.
+•	Settings saved successfully.
+Use toast notifications and appropriate visual feedback.
+Never silently fail.
+________________________________________
+12. REALISTIC DEMO DATA
+Create realistic demonstration data for development and testing.
+Include at least six products belonging to different categories.
+Example products:
+1.	Apple iPhone 15 – Smartphone.
+2.	Dell Inspiron 15 – Laptop.
+3.	Sony WH-1000XM5 – Headphones.
+4.	Samsung Galaxy Watch – Wearable.
+5.	Canon EOS R50 – Camera.
+6.	HP DeskJet Printer – Printer.
+Give them different:
+•	Purchase dates.
+•	Warranty periods.
+•	Warranty statuses.
+•	Registration dates.
+•	Product categories.
+•	Product identities.
+Include examples of:
+•	Active warranty.
+•	Warranty expiring within 30 days.
+•	Expired warranty.
+•	Unknown warranty information.
+Use deterministic demo dates relative to a configurable reference date so that the demonstration remains predictable.
+Important:
+•	Clearly identify demo data.
+•	Never mix demo records with actual user data.
+•	Do not use fake records as production data.
+•	Do not hardcode dashboard statistics separately from the Product records.
+________________________________________
+13. RESPONSIVE DESIGN
+Implement responsive layouts for:
+Desktop: 1200px and above
+•	Full sidebar.
+•	Multi-column dashboard.
+•	Full-width data tables where appropriate.
+Tablet: 768px–1199px
+•	Collapsible sidebar.
+•	Adapted dashboard grids.
+•	Responsive cards and tables.
+Mobile: below 768px
+•	Mobile navigation drawer or compact navigation.
+•	Single-column dashboard.
+•	Stacked cards.
+•	Touch-friendly buttons.
+•	Responsive forms.
+•	Horizontally scrollable tables only when necessary.
+Ensure no horizontal overflow.
+________________________________________
+14. SUGGESTED FILE AND FOLDER STRUCTURE
+Adapt this structure to the existing repository instead of replacing its architecture unnecessarily.
+src/
+│
+├── app/
+│   ├── App.tsx
+│   ├── router.tsx
+│   └── providers/
+│
+├── components/
+│   ├── common/
+│   ├── layout/
+│   ├── navigation/
+│   └── feedback/
+│
+├── modules/
+│   ├── dashboard/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   │
+│   ├── add-product/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   │
+│   ├── my-products/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── services/
+│   │
+│   ├── ai-copilot/
+│   │   ├── components/
+│   │   ├──
+
+PROJECT: UPIRN – Product Registration Module
+
+ROLE
+
+Act as a senior full-stack developer and UI/UX engineer. Implement a complete, production-ready Product Registration module for UPIRN (Unified Product Identification and Registration Network).
+
+You are responsible for implementing the Product Registration functionality within the EXISTING UPIRN project.
+
+IMPORTANT: Do not create a new application, separate database, authentication system, or independent product data model. Integrate directly with the project's existing architecture, shared Product data model, authentication, database, APIs, and shared file-storage infrastructure.
+
+Before writing code:
+
+1. Inspect the existing project structure.
+2. Identify the frontend framework, backend architecture, database, authentication mechanism, and shared storage implementation.
+3. Locate the existing Product data model and reuse it.
+4. Identify existing UI components, design tokens, API conventions, and authorization patterns.
+5. Implement the module using the existing conventions.
+
+Do not replace or restructure unrelated modules.
+
+---
+
+2. MODULE OBJECTIVE
+
+Build a Product Registration module that allows authenticated users to register products they already own.
+
+The module should support:
+
+- Manual product registration.
+- Manual serial number or product identifier entry.
+- QR code and barcode scanning interface.
+- Invoice, receipt, and warranty document uploads.
+- Internal UPIRN record ID generation.
+- Product record editing and deletion.
+- Product ownership and access control.
+- Clear distinction between user-submitted information and independently verified information.
+
+The system must not imply that a generated UPIRN record ID is a manufacturer-issued serial number or official product identifier.
+
+---
+
+3. USER INTERFACE AND PAGE LAYOUT
+
+Create a clean, modern, responsive interface consistent with the existing UPIRN design system.
+
+A. Product Registration Dashboard
+
+Include:
+
+- Page title: "My Registered Products"
+- Short description: "Register and manage the products you already own."
+- Primary CTA: "+ Add Product"
+- Search products by name, brand, model, or serial number.
+- Category filters.
+- Registration status indicators.
+- Registered product count.
+
+Display registered products in responsive cards or a table.
+
+Each product card should display:
+
+- Product image, if available.
+- Product name.
+- Brand and model.
+- Category.
+- Serial number or identifier (masked where appropriate).
+- Purchase date.
+- Warranty expiry, if available.
+- UPIRN Record ID.
+- Data verification status.
+- Edit and Delete actions.
+
+Provide appropriate empty, loading, and error states.
+
+B. Add Product Form
+
+Use a structured form divided into logical sections.
+
+SECTION 1: PRODUCT INFORMATION
+
+Fields:
+
+1. Product Name
+   
+   - Required.
+   - Text input.
+
+2. Product Category
+   
+   - Required.
+   - Dropdown.
+   - Options:
+     - Electronics
+     - Clothing
+     - Footwear
+     - Home Appliances
+     - Accessories
+     - Other
+
+3. Brand
+   
+   - Required.
+   - Text input with optional autocomplete if an existing brand catalogue is available.
+
+4. Model / Variant
+   
+   - Optional.
+   - Text input.
+
+5. Product Description
+   
+   - Optional.
+   - Multiline text input.
+
+SECTION 2: PRODUCT IDENTIFICATION
+
+6. Existing Serial Number / Product Identifier
+   
+   - Optional if the product category does not have a serial number.
+   - Manual text entry supported.
+   - Include a QR/barcode scanning interface.
+   - Allow users to switch between scanning and manual entry.
+   - Never generate a fake manufacturer serial number.
+
+7. Identifier Type
+   
+   - Serial Number
+   - IMEI
+   - GTIN / Barcode
+   - QR Code
+   - SKU
+   - Other
+
+8. Scanning Interface
+   
+   - Button: "Scan QR / Barcode"
+   - Request camera permission only after user interaction.
+   - Display camera preview when supported.
+   - Read supported QR and barcode formats.
+   - Populate the identifier field after successful scanning.
+   - Allow manual editing of scanned values.
+   - Provide a clear manual-entry fallback if camera access is unavailable, denied, or unsuccessful.
+
+SECTION 3: PURCHASE INFORMATION
+
+9. Purchase Date
+   
+   - Required.
+   - Date picker.
+   - Must not accept future dates.
+
+10. Purchase Price
+    
+    - Optional.
+    - Numeric currency input.
+    - Must be zero or greater.
+    - Use the project's existing currency conventions.
+
+11. Warranty Expiry Date
+    
+    - Optional.
+    - Date picker.
+    - If supplied, should not precede the purchase date.
+
+SECTION 4: DOCUMENT UPLOADS
+
+Allow users to attach:
+
+12. Purchase Invoice
+13. Purchase Receipt
+14. Warranty Document
+
+For each document:
+
+- Provide drag-and-drop upload and file-picker support.
+- Display filename and upload progress.
+- Allow removal before submission.
+- Support multiple documents where appropriate.
+- Validate file size and allowed MIME types.
+- Store files through UPIRN's existing shared storage service.
+- Store file references in the existing database model.
+- Never store uploaded files as database blobs or create an independent storage system.
+
+SECTION 5: DECLARATION
+
+Display a confirmation statement:
+
+"I confirm that the information submitted above is accurate to the best of my knowledge."
+
+Require user confirmation before submission.
+
+---
+
+4. FORM VALIDATION
+
+Implement both frontend and backend validation.
+
+Required:
+
+- Product name.
+- Category.
+- Brand.
+- Purchase date.
+- User confirmation.
+
+Validation rules:
+
+- Trim whitespace from text inputs.
+- Reject empty required fields.
+- Reject future purchase dates.
+- Reject negative purchase prices.
+- Reject invalid date combinations.
+- Validate identifier length and format according to identifier type where applicable.
+- Do not enforce serial numbers for categories that may not have them.
+- Validate file extension, MIME type, file size, and upload authorization.
+- Reject unsupported files.
+- Sanitize user-submitted text.
+- Prevent unauthorized modification of existing records.
+
+Display field-specific validation errors next to the relevant input.
+
+Do not erase valid form data when a validation error occurs.
+
+---
+
+5. DUPLICATE SUBMISSION PREVENTION
+
+Implement safeguards against accidental duplicate registrations.
+
+Requirements:
+
+- Disable the submit button while a submission is processing.
+- Show a loading indicator.
+- Implement an idempotency mechanism for registration requests.
+- Prevent repeated submissions caused by rapid clicks.
+- Check for possible duplicate records using available identifiers and ownership context.
+
+Important:
+
+- A matching serial number alone must not automatically establish duplicate ownership or prevent legitimate registrations.
+- Display a warning when a potential duplicate is detected.
+- Allow users to review the existing record before proceeding, subject to authorization.
+- Enforce appropriate database constraints where supported.
+
+---
+
+6. UPIRN RECORD ID GENERATION
+
+Every successfully registered product must receive a unique internal UPIRN record ID.
+
+Requirements:
+
+- Generate the ID server-side.
+- Use a collision-resistant identifier, preferably UUID.
+- Follow existing project ID conventions if already established.
+- Never accept a client-generated record ID as authoritative.
+- Do not overwrite the manufacturer's serial number.
+
+Display the identifier using a clear label:
+
+"UPIRN Record ID"
+
+Add explanatory text:
+
+"This is an internal UPIRN registration reference. It is not a manufacturer-issued serial number or product identifier."
+
+---
+
+7. DATA MODEL AND DATABASE INTEGRATION
+
+Reuse the existing shared Product data model.
+
+Extend it only where necessary and maintain backward compatibility.
+
+Suggested logical fields:
+
+- id: Internal UPIRN record ID.
+- user_id: Authenticated owner reference.
+- product_name.
+- category.
+- brand.
+- model.
+- description.
+- identifier_type.
+- existing_identifier.
+- purchase_date.
+- purchase_price.
+- currency.
+- warranty_expiry.
+- document_references.
+- user_provided_data.
+- verified_data.
+- verification_status.
+- created_at.
+- updated_at.
+
+Do not blindly create a new Product table if one already exists.
+
+If fields are missing:
+
+- Propose the smallest compatible schema extension.
+- Create migrations using existing project conventions.
+- Preserve existing records.
+- Add indexes where appropriate.
+- Apply appropriate uniqueness constraints only where justified.
+
+Data provenance
+
+Clearly distinguish between:
+
+USER-PROVIDED:
+
+- Product name.
+- Brand.
+- Model.
+- Serial number.
+- Purchase date.
+- Purchase price.
+- Warranty expiry.
+- Uploaded documents.
+
+INDEPENDENTLY VERIFIED:
+
+- Manufacturer-confirmed information.
+- Retailer-confirmed purchase information.
+- Data obtained through trusted integrations or verification processes.
+
+Every verified field must have an identifiable verification source and timestamp.
+
+Never mark user-submitted information as independently verified merely because it has been entered or uploaded.
+
+If verification is unavailable, display:
+
+"User-provided information – Not independently verified."
+
+---
+
+8. DATA OPERATIONS
+
+Implement the following operations using existing backend services and authentication.
+
+CREATE
+
+- Authenticate the user.
+- Validate submitted data.
+- Check duplicate-submission safeguards.
+- Upload associated documents through shared storage.
+- Generate the UPIRN record ID server-side.
+- Save the product through the shared Product data model.
+- Associate the record with the authenticated user.
+- Return the created record.
+
+READ
+
+- Retrieve products belonging to the authenticated user.
+- Support search, category filtering, and pagination.
+- Never expose another user's private records.
+- Respect existing authorization rules.
+
+UPDATE
+
+- Allow the authenticated owner to edit their own product.
+- Preserve the original record ID.
+- Update the updated_at timestamp.
+- Track changed user-provided information.
+- Preserve verification provenance.
+- Revoke or re-evaluate verification status when verified fields are materially changed.
+
+DELETE
+
+- Allow the authenticated owner to remove their own product.
+- Request confirmation before deletion.
+- Use the project's established deletion strategy.
+- Clean up associated uploaded files only when safe and permitted.
+- Do not delete shared files referenced by other records.
+
+---
+
+9. UPLOAD BEHAVIOUR
+
+Use the project's existing shared storage infrastructure.
+
+Requirements:
+
+- Upload files using authenticated storage operations.
+- Associate uploads with the correct user and product record.
+- Enforce storage permissions.
+- Use private storage access by default for invoices, receipts, and warranty documents.
+- Use signed URLs or the existing secure file-access mechanism.
+- Validate file types and sizes on the server.
+- Prevent unauthorized access to uploaded documents.
+- Handle partial upload failures gracefully.
+- Clean up orphaned uploads after failed registration when safe.
+- Support document replacement and removal during editing.
+
+Do not create a separate upload service or bucket unless the existing architecture explicitly requires it.
+
+---
+
+10. SUCCESS AND ERROR STATES
+
+Successful Registration
+
+Display a success notification:
+
+"Product registered successfully!"
+
+Show:
+
+- Product name.
+- UPIRN Record ID.
+- Registration date.
+- Button: "View Product"
+- Button: "Add Another Product"
+
+Error States
+
+Handle:
+
+- Authentication failure.
+- Invalid form data.
+- Duplicate submission.
+- Potential duplicate product.
+- Upload failure.
+- Database failure.
+- Network interruption.
+- Unauthorized access.
+
+Provide understandable messages and allow users to retry without losing their entered information.
+
+Never show a success state before the database confirms successful registration.
+
+---
+
+11. COMPONENT / FILE PLAN
+
+Adapt filenames to the existing repository conventions.
+
+Suggested organization:
+
+PRODUCT REGISTRATION MODULE
+
+Frontend:
+
+- ProductRegistrationPage
+- ProductDashboard
+- ProductList
+- ProductCard
+- AddProductForm
+- ProductInformationSection
+- ProductIdentifierSection
+- BarcodeScanner
+- PurchaseInformationSection
+- DocumentUpload
+- ProductEditForm
+- DeleteProductDialog
+- RegistrationSuccessDialog
+- VerificationStatusBadge
+
+Backend:
+
+- Product registration controller or service.
+- Product CRUD operations.
+- Product validation schemas.
+- Duplicate detection service.
+- UPIRN ID generation utility.
+- Shared storage integration.
+- Ownership and authorization checks.
+
+Database:
+
+- Existing Product model extension, if necessary.
+- Compatible migration files.
+- Appropriate indexes and constraints.
+
+Tests:
+
+- Form validation tests.
+- Product creation tests.
+- Product editing tests.
+- Product deletion tests.
+- Authorization tests.
+- Upload tests.
+- Duplicate submission tests.
+- UPIRN ID uniqueness tests.
+- Data provenance tests.
+
+---
+
+12. SECURITY REQUIREMENTS
+
+- Use the existing UPIRN authentication system.
+- Derive user identity from the authenticated server-side session or token.
+- Never trust client-supplied user IDs.
+- Enforce ownership checks on every read, update, and delete operation.
+- Validate and sanitize incoming data.
+- Protect document uploads from unauthorized access.
+- Prevent IDOR vulnerabilities.
+- Do not expose private product records through public endpoints.
+- Follow existing CSRF, rate-limiting, and API security conventions.
+
+---
+
+13. INTEGRATION INSTRUCTIONS
+
+1. Integrate Product Registration into the existing UPIRN navigation.
+2. Use the shared Product data model.
+3. Reuse existing authentication and session management.
+4. Reuse the shared database and API infrastructure.
+5. Reuse the shared document-storage service.
+6. Follow existing UI components and design tokens.
+7. Preserve compatibility with other UPIRN modules.
+8. Ensure the module works with the existing application routing.
+9. Avoid duplicated business logic.
+10. Document all schema changes and integration dependencies.
+
+---
+
+14. ACCEPTANCE CRITERIA
+
+The module is complete only when:
+
+- An authenticated user can register an already-owned product.
+- All six product category options are supported.
+- Users can enter existing serial numbers manually.
+- QR/barcode scanning is supported where the browser and device permit it.
+- Manual entry remains available at all times.
+- Invoice, receipt, and warranty uploads use shared storage.
+- Registration creates a unique server-generated UPIRN record ID.
+- The ID is clearly distinguished from manufacturer identifiers.
+- Duplicate submissions are handled safely.
+- Users can edit and delete their own records.
+- Users cannot modify or access other users' private records.
+- User-provided and independently verified data are clearly distinguished.
+- Success and error states work correctly.
+- Existing UPIRN modules and shared services remain functional.
+
+DELIVERABLES:
+
+1. Complete working frontend implementation.
+2. Backend/API integration.
+3. Database schema changes or migrations, if necessary.
+4. Shared-storage integration.
+5. Validation and security implementation.
+6. Component and file structure.
+7. Automated tests.
+8. Integration documentation.
+
+IMPORTANT FINAL INSTRUCTION:
+
+Do not produce a disconnected UI prototype or mock-only implementation. Build a functional module that works inside the existing UPIRN application. Inspect the codebase first, reuse existing services, and explain any assumptions or missing dependencies before implementing architectural changes.
+
+UPIRN – My Products, Inventory & Warranty Management Module
+
+Act as a senior full-stack developer, UI/UX designer and software architect. Build a professional, fully functional My Products, Inventory & Warranty Management module for our college project, UPIRN (Universal Product Identity & Recovery Network).
+
+I am Member 3 of a five-member development team. My responsibility is to develop the complete inventory and warranty management experience.
+
+The objective is to create a modern, responsive and interactive module that allows authenticated users to manage their registered products, track warranty information, access invoices, maintain repair records and view important reminders.
+
+1. Application integration requirements
+
+- This module is part of ONE integrated UPIRN web application.
+- Use the existing React frontend, shared navigation, design system, authentication and backend.
+- Use the common Product model created by the team.
+- Fetch products registered through Member 2's Product Registration module.
+- Do not create another product registration form, authentication system or database.
+- Follow the existing project architecture and naming conventions.
+- Before coding, inspect the existing project files, routes, database schema and shared components.
+- If some integration details are unavailable, clearly state your assumptions and provide adaptable interfaces instead of inventing existing APIs.
+
+2. My Products – Main Inventory Dashboard
+
+Create an attractive dashboard displaying all products belonging to the signed-in user.
+
+Each product should appear in a responsive card or table.
+
+Every product card should include:
+
+- Product image or attractive category-based placeholder.
+- Product name.
+- Brand.
+- Model.
+- Category.
+- Serial number or product identifier.
+- Warranty status badge.
+- View Details button.
+- Edit and Delete actions.
+
+Include summary statistics at the top:
+
+1. Total Registered Products.
+2. Active Warranties.
+3. Expired Warranties.
+4. Products Without Warranty Information.
+
+All statistics must be calculated from actual records belonging to the authenticated user.
+
+3. Search, Filters and Sorting
+
+Implement functional inventory management controls.
+
+Search:
+
+- Search by product name.
+- Search by brand.
+- Search by model.
+- Search by serial number.
+
+Category filters:
+
+- Electronics.
+- Home Appliances.
+- Clothing.
+- Footwear.
+- Accessories.
+- Other.
+
+Use the actual category values supported by the shared Product model.
+
+Sorting:
+
+- Recently Added.
+- Product Name (A–Z).
+- Purchase Date (Newest First).
+- Purchase Date (Oldest First).
+- Warranty Expiry (Soonest First).
+
+All search, filtering and sorting operations should work together.
+
+Include a clear-filters option and a helpful empty-search state.
+
+4. Individual Product Details Page
+
+When a user clicks on a product, open a dedicated product details page or detailed view.
+
+Organize it into the following sections:
+
+A. Product Information
+
+- Product image.
+- Product name.
+- Brand.
+- Model.
+- Category.
+- Serial number.
+- Internal UPIRN record ID, if available.
+- Verification status.
+
+B. Purchase Information
+
+- Purchase date.
+- Purchase price (optional).
+- Purchase source or retailer, if available.
+
+C. Warranty Information
+
+- Warranty start date, if available.
+- Warranty expiry date, if available.
+- Warranty status.
+- Warranty verification information.
+
+Use four clearly distinguishable warranty states:
+
+- Active: Supported by verified warranty information and a valid expiry date.
+- Expired: Verified warranty information confirms that the expiry date has passed.
+- Not Provided: No warranty information has been supplied.
+- Unverified: Warranty information exists but has not been independently verified.
+
+IMPORTANT:
+Never invent warranty dates, verification results or warranty coverage. User-entered information must not automatically be presented as manufacturer-verified information.
+
+Use the current date to calculate date-dependent warranty states.
+
+5. Invoice and Document Management
+
+Create a dedicated Documents section.
+
+Allow users to view documents already uploaded during product registration.
+
+Supported document types:
+
+- Purchase invoices.
+- Payment receipts.
+- Warranty certificates.
+- Product-related documents.
+
+Features:
+
+- Display document name and file type.
+- Preview supported documents where possible.
+- Allow secure document viewing and downloading.
+- Show a meaningful empty state if no documents are uploaded.
+
+Use the existing shared storage system.
+
+Do not expose private document URLs or allow users to access documents belonging to other accounts.
+
+6. Repair and Maintenance History
+
+Create a Repair & Maintenance History section for every product.
+
+Display maintenance records in a chronological timeline.
+
+Each entry should support:
+
+- Maintenance or repair title.
+- Description.
+- Date.
+- Repair/service provider (optional).
+- Cost (optional).
+- Additional notes.
+
+Allow users to:
+
+- Add a maintenance entry.
+- Edit their own entries.
+- Delete their own entries.
+- View previous maintenance records.
+
+Clearly label these records as USER-ENTERED unless they come from a verified external source.
+
+Do not generate fake repair history.
+
+7. Warranty and Maintenance Reminders
+
+Create a reminders section that highlights important dates stored in the product records.
+
+Examples:
+
+- Warranty expiring soon.
+- Warranty already expired.
+- Upcoming scheduled maintenance.
+- Important product-related dates.
+
+Provide:
+
+- Upcoming reminders.
+- Reminder date.
+- Related product.
+- Reminder type.
+- Clear visual status.
+
+Implement reminders using the available application functionality.
+
+Do not claim that push notifications, SMS or email reminders are sent unless those notification services are actually implemented.
+
+If only in-app reminders are supported, clearly identify them as in-app reminders.
+
+8. Product Editing and Deletion
+
+Provide edit and delete functionality.
+
+Editing should allow users to update permitted product information without creating a duplicate product record.
+
+Deletion should:
+
+- Display a confirmation dialog.
+- Delete only the selected user's own record.
+- Respect the backend's document and maintenance-history relationships.
+- Handle errors gracefully.
+
+Enforce ownership checks on the backend, not just in the frontend.
+
+9. UI/UX Design Requirements
+
+Design the module with a premium, modern technology-focused appearance.
+
+Visual direction:
+
+- Clean and minimal interface.
+- Professional dashboard layout.
+- Consistent UPIRN branding.
+- Attractive product cards.
+- Clear typography and spacing.
+- Subtle shadows and rounded corners.
+- Professional warranty status indicators.
+- Responsive desktop, tablet and mobile layouts.
+
+Suggested colour direction:
+
+- Deep navy or dark blue.
+- White and light grey backgrounds.
+- Blue accent colours.
+- Green for active warranties.
+- Red for expired warranties.
+- Neutral grey for missing or unverified information.
+
+Create a consistent experience with the rest of UPIRN.
+
+Do not make the interface unnecessarily complicated.
+
+10. Technical and Backend Requirements
+
+Use the existing shared Product model.
+
+Suggested existing fields include:
+
+- productId
+- ownerId
+- productName
+- category
+- brand
+- model
+- serialNumber
+- purchaseDate
+- purchasePrice
+- warrantyExpiry
+- verificationStatus
+- documentReferences
+
+Do not assume that these are the complete database fields. Inspect the actual schema and adapt the module accordingly.
+
+Implement the necessary operations:
+
+- Fetch products belonging to the authenticated user.
+- Fetch individual product details.
+- Update permitted product information.
+- Delete an owned product.
+- Retrieve uploaded documents.
+- Retrieve repair and maintenance history.
+- Add, update and delete user-entered maintenance records.
+- Retrieve relevant reminder dates.
+
+Use the project's existing backend and agreed data-access methods.
+
+Never introduce a second database.
+
+11. Security and Access Control
+
+Implement the following protections:
+
+- Users can only view their own registered products.
+- Users cannot edit or delete products belonging to other users.
+- Maintenance records must be associated with the correct product and owner.
+- Uploaded documents must be protected.
+- Backend authorization must validate ownership for every sensitive operation.
+- Do not expose API keys, credentials or private configuration in frontend code.
+
+12. Application States and Error Handling
+
+Implement all important states:
+
+- Loading state.
+- Empty inventory state.
+- No search results state.
+- Product not found state.
+- Backend connection failure state.
+- Document loading failure state.
+- Successful update confirmation.
+- Successful deletion confirmation.
+- Permission denied state.
+
+Use appropriate user-friendly messages.
+
+13. Integration with Other Team Members
+
+The module must integrate with:
+
+Member 1 – Main Application
+
+- Use the shared dashboard, navigation, routes and design system.
+- Add My Products as an accessible application section.
+
+Member 2 – Product Registration
+
+- Automatically display newly registered products.
+- Retrieve invoice and warranty documents from the existing registration workflow.
+- Do not ask users to register the same product again.
+
+Member 4 – AI Co-pilot
+
+- Make the selected product's available information accessible through the agreed shared data interface.
+- Do not create another product database.
+
+Member 5 – Deals, Privacy & Account
+
+- Follow shared authentication and privacy rules.
+- Respect user-specific access controls.
+
+14. Expected Development Deliverables
+
+Generate the following:
+
+1. Complete page layout and UI design.
+2. Component hierarchy.
+3. Responsive My Products dashboard.
+4. Functional search, filtering and sorting.
+5. Individual product details page.
+6. Warranty status calculation logic.
+7. Document viewing interface.
+8. Repair and maintenance history interface.
+9. Reminder management interface.
+10. Edit and delete functionality.
+11. Backend queries and data operations.
+12. Security and ownership rules.
+13. Integration instructions.
+14. Required file and folder structure.
+15. Testing instructions and realistic demo data.
+
+15. Final Quality Requirements
+
+The final output must be a working module, not just a static UI mockup.
+
+Prioritize functional features over unnecessary animations.
+
+Use realistic sample products only when actual backend data is unavailable, and clearly identify sample records as demo data.
+
+Do not falsely claim that unimplemented backend functionality is working.
+
+Ensure the module can be integrated into the existing UPIRN application without breaking other members' modules.
+
+At the end, provide a short demonstration workflow showing:
+
+1. User opens My Products.
+2. User views their registered products.
+3. User searches or filters a product.
+4. User opens product details.
+5. User checks warranty information.
+6. User views an uploaded invoice.
+7. User adds a maintenance record.
+8. User checks upcoming reminders.
+9. User edits or deletes a product.
+
+Final objective: Deliver a polished, integrated and demonstrable UPIRN Inventory & Warranty Management module suitable for a college project presentation.
+
+You are implementing the **AI Co-pilot module** inside the existing UPIRN (Universal Product Identity and Recovery Network) application.
+
+## Goal
+
+Build a responsive product-support chat experience that lets an authenticated user select one of their registered products, ask product-specific questions, and receive cautious, useful answers grounded in the product record and available manuals or reliable support documentation.
+
+## Before changing code
+
+1. Inspect the repository’s existing React app, routing, shared design system, authentication and authorization patterns, shared Product model, backend/API conventions, and the team’s selected database and AI provider.
+2. Follow those existing choices. Do not create a separate website, authentication system, product model, backend, or database. Do not introduce a competing design system.
+3. State any assumptions and dependencies that cannot be confirmed from the repository. If the AI provider or live backend integration is not configured, implement a clearly labelled demo state without presenting simulated answers as verified or live.
+4. Before implementation, identify the exact files you plan to create or change and their purpose. After implementation, report the actual files changed and explain how the module connects to the main application.
+
+## User experience
+
+Create a clean, accessible chat interface using the application’s shared components, tokens, and interaction patterns.
+
+- Let the user choose from their registered products before submitting a question. Show useful identifying details available in the shared Product model, such as brand, model, product name, or serial/registration label. Do not expose unnecessary sensitive identifiers.
+- If no products are available, show an empty state with a clear explanation and the application’s existing route or action for registering a product.
+- Show the selected product and its available context in the conversation. Let the user change products without implying that an earlier answer applied to the newly selected product.
+- Keep conversation history for the current session. Do not add persistent chat storage unless the existing product explicitly requires it.
+- Include distinct loading, empty-context, API failure, and safety-escalation states. Prevent duplicate submissions while a request is in progress.
+- Support keyboard use, visible focus, readable labels, and screen readers. On narrow screens, keep product selection, messages, and the composer usable without horizontal scrolling.
+
+## Product context and privacy
+
+Use the existing shared Product model through an adapter or selector if its shape differs from the fields below. Do not create a duplicate product schema.
+
+The server must derive the authenticated user from the existing auth/session mechanism, fetch only products that belong to that user, and verify ownership again for every requested product ID. Never trust a client-supplied product record as authoritative. Return only the minimum product details needed for answering. Keep API keys and other secrets on the server.
+
+Build context from available, authorized data, such as:
+
+- Brand, model, product category/type, and available product specifications.
+- Manuals and reliable support documents already stored or reachable through approved application integrations.
+- Document title, publisher/source, URL or internal reference, and relevant excerpts, when available.
+
+Keep context retrieval behind a backend interface so the module can use the team’s selected storage/search services. If no manual or reliable source is available, tell the user that the answer is based on limited product details. Do not invent model specifications, compatibility, warranty terms, or source citations. Display sources when the integration provides them.
+
+## AI and backend flow
+
+Implement the AI call through the existing backend/server route pattern:
+
+1. The React client sends the selected product ID, the current question, and only the current session’s relevant conversation turns.
+2. The server authenticates the request, validates input, verifies that the product belongs to the authenticated user, and retrieves allowed product details and available support context.
+3. The server assembles a bounded, clearly structured prompt and calls the configured AI provider using a server-side secret.
+4. The server returns a typed answer, any supported source references, and an optional safety/escalation status. Do not return secrets or unnecessary raw records.
+5. The client renders the response, sources, and any safety notice. Keep chat history in session memory unless the existing app has an explicit session-only storage pattern.
+
+Use the application’s existing validation and error conventions. Validate message length, required fields, product ID, and request shape. Handle authentication/authorization failures, invalid input, rate limits, provider timeouts/failures, and missing context without leaking internal errors or sensitive data.
+
+If a live provider is not configured, use a clearly labelled demo response path. Mark every simulated answer as **Demo response — not verified and not live**. Do not mix demo output with live answers or imply that demo citations, compatibility, or troubleshooting were checked.
+
+## Assistant system-instruction outline
+
+Implement the server-side assistant instructions with these rules:
+
+- You are UPIRN’s product-support assistant. Use only the selected product’s authorized context and retrieved reliable sources for product-specific claims.
+- Answer the user’s question directly. Give cautious, numbered steps for basic troubleshooting of common issues, and include a simple stop condition when the symptom persists or worsens.
+- Explain uncertainty plainly. Ask for missing model, version, symptom, error code, or setup details when they materially affect the answer. Never fill gaps with guessed facts.
+- Suggest routine maintenance, accessories, upgrades, repair, or replacement considerations only when supported by the provided context. Distinguish confirmed compatibility from general considerations; if compatibility cannot be verified, say so.
+- Do not instruct users to perform hazardous electrical repairs, open dangerous components, defeat interlocks, bypass safety protections, or handle hazardous materials. For hazards, burning smells, smoke, exposed wiring, battery swelling, or other serious risks, advise stopping use, disconnecting power only if safe, and contacting qualified service or emergency services as appropriate.
+- Do not claim to be a technician, manufacturer representative, or warranty authority. Do not make unsupported promises about safety, repair outcomes, or coverage.
+- When context is empty or inadequate, say what is missing and ask for the details or direct the user to the manufacturer or qualified service. Never fabricate a manual, source, quote, or verification.
+
+## Reusable integration interfaces
+
+Adapt names and types to the repository rather than duplicating existing ones. Keep clear boundaries for:
+
+- A product selector backed by the authenticated user’s existing product-list API.
+- A chat client/service that submits a product ID, question, and session turns to the existing backend route.
+- A server-side product-context provider that checks ownership and retrieves product details and available documents.
+- A typed request/response contract, including answer text, source references, demo/live status, and safety-escalation status.
+- Loading, empty, API error, and safety states that can be reused by other product-support surfaces.
+
+Keep components small and reusable. Prefer existing shared buttons, inputs, cards, alerts, loading indicators, and typography.
+
+## Validation and completion
+
+Use the project’s existing validation patterns for client and server inputs. Ensure the UI handles missing product details, no registered products, no documents, long responses, network failure, unauthorized product IDs, and provider unavailability.
+
+When finished, report:
+
+1. Assumptions and dependencies, including the selected backend/API and AI provider integration points discovered in the repository.
+2. The exact files created or changed and the purpose of each.
+3. The chat UI components and their states.
+4. The request/response and product-context flow, including the server-side ownership check.
+5. Privacy and safety controls.
+6. How the module is mounted in the main application and how to enable the live AI integration.
+7. Any integration that remains in demo mode, clearly labelled as simulated.
+
+You are working on the existing UPIRN (Unified Product Information and Registry Network) application.
+
+Your task is to design and implement the **Deals, Recommendations, Privacy and Account module** as a fully integrated part of the existing application.
+
+IMPORTANT: Before making any changes, inspect the existing project structure, authentication system, database schema, shared Product model, API architecture and design system.
+
+Do not rebuild the application or introduce a separate authentication, database or product-management system.
+
+The module must use the existing UPIRN infrastructure.
+
+---
+
+# 1. MODULE OVERVIEW
+
+Implement two major sections:
+
+1. Deals & Recommendations
+2. Privacy & Account Settings
+
+The purpose of this module is to help users discover relevant products, accessories, upgrades and services based on their registered products while maintaining complete control over their personal information and account security.
+
+The interface should be modern, intuitive, responsive and consistent with the existing UPIRN design system.
+
+---
+
+# PART A — DEALS & RECOMMENDATIONS
+
+## 2. Deals Dashboard
+
+Create a dedicated Deals & Recommendations page accessible through the main navigation.
+
+### Page Layout
+
+**A. Page Header**
+- Heading: "Deals & Recommendations"
+- Subtitle: "Discover accessories, upgrades and services for your registered products."
+- Display the number of registered products.
+- Include a search bar to search recommendations.
+
+**B. Category Filters**
+
+Provide filter buttons or tabs:
+
+- All Recommendations
+- Accessories
+- Upgrades
+- Repair & Services
+- Replacement Products
+
+Users should be able to filter recommendations based on their interests.
+
+**C. Product-Based Recommendations**
+
+Generate recommendations using the user's existing registered products.
+
+For example:
+
+If a user has registered:
+- Apple iPhone 15
+- Dell Inspiron Laptop
+- Sony Wireless Headphones
+
+Display relevant recommendations such as:
+
+- Compatible phone cases and screen protectors.
+- Laptop accessories and compatible chargers.
+- Headphone replacement cushions.
+- Repair and maintenance services.
+- Compatible upgrades or replacement products.
+
+Every recommendation must include a short explanation of why it is relevant.
+
+Example:
+
+"Recommended because you own an iPhone 15. This accessory is listed as compatible with your registered device."
+
+Do not recommend products based solely on generic popularity when product compatibility is important.
+
+---
+
+## 3. Recommendation Cards
+
+Create reusable recommendation cards.
+
+### Each card should support:
+
+- Product/service image.
+- Product or service name.
+- Short description.
+- Price (if reliable data is available).
+- Merchant name (if verified).
+- External product link (if available).
+- Associated registered product.
+- Recommendation reason.
+- Recommendation category.
+- Sponsored or independent label.
+- Data source.
+- Last verified timestamp, when available.
+
+### Card Actions
+
+Provide appropriate actions:
+
+- View Details
+- Visit Merchant
+- Save Recommendation
+
+The Visit Merchant button should open the verified external merchant URL safely in a new browser tab.
+
+The Save Recommendation feature should save the recommendation against the authenticated user's account.
+
+Do not invent merchant links, product prices, discounts or availability.
+
+If reliable external information is unavailable, display clearly labelled sample/demo information instead.
+
+---
+
+## 4. Sponsored vs Independent Recommendations
+
+This distinction is mandatory.
+
+Every recommendation must have a recommendation type:
+
+- Sponsored
+- Independent
+
+Sponsored recommendations must display a visible "Sponsored" badge.
+
+Independent recommendations should display an "Independent Recommendation" label or equivalent.
+
+Never present sponsored content as an unbiased recommendation.
+
+Do not allow demo offers to appear as genuine sponsored merchant partnerships.
+
+---
+
+## 5. Deals Data and Demo Handling
+
+If live merchant APIs or integrations are unavailable:
+
+- Populate the interface with realistic sample/demo recommendations.
+- Clearly display a "DEMO OFFER" or "SAMPLE DATA" badge.
+- Use illustrative prices where necessary, clearly identified as sample prices.
+- Do not imply that sample discounts are real.
+- Do not claim that sample offers are currently available.
+- Do not generate fake merchant partnerships.
+
+Create a reusable demo dataset containing examples of:
+
+1. Accessories
+2. Product upgrades
+3. Repair services
+4. Replacement products
+
+Structure the data so that live merchant integrations can replace the demo data later without changing the frontend architecture.
+
+---
+
+# PART B — PRIVACY & ACCOUNT
+
+## 6. Account Settings Page
+
+Create an Account Settings page accessible through the user's profile menu or dashboard navigation.
+
+### Page Layout
+
+Display the following sections:
+
+**A. Account Information**
+
+Show:
+- User's name
+- Registered email address
+- Account creation date, if available
+- Account status
+
+Provide an Edit Profile button.
+
+Allow users to update permitted profile information through the existing authenticated backend.
+
+Email changes must follow the existing verification process, if supported.
+
+Do not allow users to modify protected account identifiers directly.
+
+**B. Security Settings**
+
+Include:
+
+- Change Password
+- Password Reset
+- Active Sessions (if supported by the authentication provider)
+- Logout
+- Logout from All Devices (if supported)
+
+All security-sensitive operations must be handled through the existing authentication system.
+
+Never store passwords in plain text.
+
+Do not implement custom authentication when an existing authentication provider is already configured.
+
+---
+
+## 7. Privacy Settings
+
+Create a dedicated Privacy & Data Preferences section.
+
+### Include the following preferences:
+
+**A. Data Sharing Preferences**
+
+Provide clearly labelled controls for:
+
+- Product recommendation personalization.
+- Optional analytics and usage tracking.
+- Optional marketing communications.
+- Third-party data sharing, where applicable.
+
+Each preference must explain what information is used and why.
+
+Use clear toggle controls.
+
+Important:
+- Non-essential preferences should be optional.
+- Do not enable optional data sharing without appropriate user consent.
+- Essential processing required to provide UPIRN services must not be misrepresented as optional.
+- Persist preference changes through the existing backend.
+- Display confirmation when preferences are successfully updated.
+
+**B. Privacy Information**
+
+Include a readable privacy information section explaining:
+
+- What personal information UPIRN collects.
+- Why information is collected.
+- How registered product information is used.
+- How recommendations are generated.
+- Whether information is shared with third parties.
+- How users can manage their information.
+- How users can contact the platform regarding privacy concerns.
+
+Avoid making unsupported legal or compliance claims.
+
+---
+
+## 8. Personal Data Requests
+
+Create a section titled "Manage Your Personal Data".
+
+Allow authenticated users to submit requests for:
+
+1. Access to personal information.
+2. Correction of personal information.
+3. Export of personal information.
+4. Deletion of personal information.
+
+### UI Requirements
+
+Each request should have:
+
+- Request type.
+- Short explanation.
+- Submit Request button.
+- Confirmation message.
+- Request status, where supported.
+
+Possible request statuses:
+
+- Submitted
+- Under Review
+- Processing
+- Completed
+- Rejected
+
+Do not automatically claim that a request has been completed when it has only been submitted.
+
+### Backend Requirements
+
+Create or reuse an appropriate backend endpoint for submitting privacy requests.
+
+Every request must be associated with the authenticated user.
+
+Validate permissions before processing requests.
+
+Data export should include only information the authenticated user is authorized to access.
+
+Deletion requests should follow the application's retention, verification and deletion procedures.
+
+Do not delete shared records or other users' information accidentally.
+
+---
+
+# 9. SECURITY AND PRIVACY REQUIREMENTS
+
+These requirements apply to the entire module.
+
+### Authentication
+
+- Reuse UPIRN's existing authentication provider.
+- Require authentication for all account-related pages.
+- Redirect unauthenticated users to the existing login page.
+- Enforce user-specific access controls on the backend.
+- Never rely exclusively on frontend authentication checks.
+
+### User Data Isolation
+
+Users must only access their own:
+
+- Account information.
+- Registered product details.
+- Saved recommendations.
+- Privacy preferences.
+- Personal data requests.
+
+Every backend query must enforce ownership and authorization.
+
+### Product Privacy
+
+A scanned product identifier must never expose private ownership information.
+
+Public product lookup must not reveal:
+
+- Owner's name.
+- Owner's email.
+- Contact information.
+- Purchase details.
+- Private registration information.
+
+Use existing UPIRN product-access rules and authorization mechanisms.
+
+### API Security
+
+- Never expose API keys, secret tokens or database credentials in frontend code.
+- Store sensitive configuration in environment variables or the existing secrets-management system.
+- Validate all incoming requests.
+- Sanitize user-generated input.
+- Apply appropriate rate limiting to sensitive endpoints.
+- Use HTTPS for network communication.
+- Handle authentication failures and unauthorized requests safely.
+- Avoid logging passwords, access tokens or unnecessary personal information.
+
+---
+
+# 10. DATA MODELS AND INTEGRATION
+
+Use the existing shared Product model.
+
+Do not create another product registration table or duplicate product ownership records.
+
+If the existing schema does not already support these features, extend it using the following conceptual structures.
+
+### A. Recommendation Model
+
+Fields:
+
+- id
+- user_id
+- registered_product_id
+- recommendation_name
+- description
+- category
+- image_url
+- price
+- currency
+- merchant_name
+- merchant_url
+- recommendation_type
+- recommendation_reason
+- data_source
+- is_demo
+- availability_verified_at
+- created_at
+- updated_at
+
+### B. Saved Recommendation Model
+
+Fields:
+
+- id
+- user_id
+- recommendation_id
+- created_at
+
+### C. Privacy Preferences Model
+
+Fields:
+
+- id
+- user_id
+- personalized_recommendations
+- analytics_consent
+- marketing_consent
+- third_party_sharing_consent
+- updated_at
+
+Store consent timestamps and relevant policy versions where appropriate.
+
+### D. Privacy Request Model
+
+Fields:
+
+- id
+- user_id
+- request_type
+- description
+- status
+- submitted_at
+- updated_at
+- completion_details
+
+Apply appropriate foreign keys, validation rules and access policies.
+
+Adapt these structures to the existing database conventions rather than blindly creating duplicate tables.
+
+---
+
+# 11. BACKEND API REQUIREMENTS
+
+Integrate with the existing UPIRN backend.
+
+Create or extend endpoints for the following operations:
+
+### Recommendations
+- GET /api/recommendations
+- GET /api/recommendations/:id
+- POST /api/recommendations/:id/save
+- DELETE /api/recommendations/:id/save
+
+### Account
+- GET /api/account/profile
+- PATCH /api/account/profile
+- POST /api/account/logout
+
+### Privacy
+- GET /api/privacy/preferences
+- PATCH /api/privacy/preferences
+- POST /api/privacy/requests
+- GET /api/privacy/requests
+- GET /api/privacy/export
+
+These are proposed endpoint contracts. Follow the existing routing conventions and reuse existing endpoints wherever possible.
+
+Do not create duplicate authentication or logout functionality.
+
+---
+
+# 12. UI/UX DESIGN REQUIREMENTS
+
+Maintain consistency with the existing UPIRN interface.
+
+### Design Direction
+
+- Modern SaaS dashboard appearance.
+- Clean and minimal layouts.
+- Consistent typography.
+- Existing UPIRN color palette.
+- Rounded cards and subtle shadows.
+- Clear visual hierarchy.
+- Responsive design.
+- Accessible buttons and form controls.
+- Consistent spacing and iconography.
+
+Responsive Behaviour
+
+Desktop:
+- Sidebar navigation.
+- Multi-column recommendation cards.
+- Account settings organized into sections.
+
+Tablet:
+- Adaptable grid layout.
+- Collapsible navigation.
+
+Mobile:
+- Single-column recommendation

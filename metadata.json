@@ -1,0 +1,6 @@
+{
+  "name": "UPIRN",
+  "description": "Universal Product Identity & Recovery Network: manage, protect, and track products, warranties, and maintenance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

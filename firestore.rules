@@ -1,0 +1,223 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- GLOBAL HELPERS ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // --- ENTITY VALIDATION HELPERS ---
+
+    function isValidUserProfile(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.displayName is string && data.displayName.size() >= 2 && data.displayName.size() <= 60 &&
+             data.username is string && data.username.size() >= 3 && data.username.size() <= 30 &&
+             data.email is string && data.email.size() <= 120 &&
+             (!('phone' in data) || data.phone == null || (data.phone is string && data.phone.size() <= 30)) &&
+             (!('bio' in data) || data.bio == null || (data.bio is string && data.bio.size() <= 200)) &&
+             (!('locationCity' in data) || data.locationCity == null || (data.locationCity is string && data.locationCity.size() <= 80)) &&
+             data.accountStatus is string && data.accountStatus.size() >= 1 && data.accountStatus.size() <= 50 &&
+             data.personalizedRecommendations is bool &&
+             data.analyticsConsent is bool &&
+             data.marketingConsent is bool &&
+             data.thirdPartySharingConsent is bool &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidProduct(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.productUid is string && data.productUid.size() >= 1 && data.productUid.size() <= 64 &&
+             data.identifierType is string && data.identifierType.size() >= 1 && data.identifierType.size() <= 40 &&
+             data.identifierValue is string && data.identifierValue.size() <= 100 &&
+             (!('registrationNumber' in data) || data.registrationNumber == null || (data.registrationNumber is string && data.registrationNumber.size() <= 64)) &&
+             data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+             data.brand is string && data.brand.size() >= 1 && data.brand.size() <= 80 &&
+             data.category is string && data.category.size() >= 1 && data.category.size() <= 40 &&
+             data.model is string && data.model.size() <= 100 &&
+             data.description is string && data.description.size() <= 500 &&
+             (!('purchasePrice' in data) || data.purchasePrice == null || (data.purchasePrice is number && data.purchasePrice >= 0)) &&
+             data.currency is string && data.currency.size() >= 1 && data.currency.size() <= 10 &&
+             data.purchaseDate is string && data.purchaseDate.size() >= 1 && data.purchaseDate.size() <= 20 &&
+             data.retailer is string && data.retailer.size() <= 100 &&
+             data.warrantyProvider is string && data.warrantyProvider.size() <= 100 &&
+             (!('warrantyStartDate' in data) || data.warrantyStartDate == null || (data.warrantyStartDate is string && data.warrantyStartDate.size() <= 20)) &&
+             (!('warrantyExpiryDate' in data) || data.warrantyExpiryDate == null || (data.warrantyExpiryDate is string && data.warrantyExpiryDate.size() <= 20)) &&
+             data.warrantyStatus is string && data.warrantyStatus.size() >= 1 && data.warrantyStatus.size() <= 30 &&
+             data.warrantyVerified is bool &&
+             data.lostReported is bool &&
+             data.recoveryStatus is string && data.recoveryStatus.size() >= 1 && data.recoveryStatus.size() <= 60 &&
+             (!('lastReportedLocation' in data) || data.lastReportedLocation == null || (data.lastReportedLocation is string && data.lastReportedLocation.size() <= 120)) &&
+             (!('reportedAt' in data) || data.reportedAt == null || (data.reportedAt is string && data.reportedAt.size() <= 30)) &&
+             data.verificationStatus is string && data.verificationStatus.size() >= 1 && data.verificationStatus.size() <= 40 &&
+             (!('verificationSource' in data) || data.verificationSource == null || (data.verificationSource is string && data.verificationSource.size() <= 100)) &&
+             data.documents is list && data.documents.size() <= 50 &&
+             (data.documents.size() == 0 || data.documents[0] is map) &&
+             data.maintenanceHistory is list && data.maintenanceHistory.size() <= 100 &&
+             (data.maintenanceHistory.size() == 0 || data.maintenanceHistory[0] is map) &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    function isValidPrivacyRequest(data, userId) {
+      return data.userId is string && data.userId == userId &&
+             data.requestCode is string && data.requestCode.size() >= 1 && data.requestCode.size() <= 30 &&
+             data.type is string && data.type.size() >= 1 && data.type.size() <= 30 &&
+             data.description is string && data.description.size() <= 500 &&
+             data.status is string && data.status.size() >= 1 && data.status.size() <= 30 &&
+             data.submittedAt is string && data.submittedAt.size() >= 1 && data.submittedAt.size() <= 30 &&
+             data.createdAt is timestamp && data.createdAt <= request.time &&
+             data.updatedAt is timestamp && data.updatedAt <= request.time;
+    }
+
+    // --- COLLECTION RULES ---
+
+    match /users/{userId} {
+      // Strict PII Isolation: only the owner can read or write their profile document
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().keys().hasAll([
+                         'userId', 'displayName', 'username', 'email', 'accountStatus',
+                         'personalizedRecommendations', 'analyticsConsent',
+                         'marketingConsent', 'thirdPartySharingConsent',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       incoming().keys().hasOnly([
+                         'userId', 'displayName', 'username', 'email', 'phone', 'bio',
+                         'locationCity', 'accountStatus',
+                         'personalizedRecommendations', 'analyticsConsent',
+                         'marketingConsent', 'thirdPartySharingConsent',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidUserProfile(incoming(), userId);
+
+      allow update: if isOwner(userId) &&
+                       isValidId(userId) &&
+                       incoming().userId == existing().userId &&
+                       incoming().createdAt == existing().createdAt &&
+                       isValidUserProfile(incoming(), userId) &&
+                       (
+                         // Action: Update Profile Info
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'username', 'phone', 'bio', 'locationCity', 'updatedAt'
+                         ]) ||
+                         // Action: Update Privacy Preferences
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'personalizedRecommendations', 'analyticsConsent',
+                           'marketingConsent', 'thirdPartySharingConsent', 'updatedAt'
+                         ]) ||
+                         // Action: Combined Profile & Preferences Update
+                         incoming().diff(existing()).affectedKeys().hasOnly([
+                           'displayName', 'username', 'phone', 'bio', 'locationCity',
+                           'personalizedRecommendations', 'analyticsConsent',
+                           'marketingConsent', 'thirdPartySharingConsent', 'updatedAt'
+                         ])
+                       );
+
+      allow delete: if isOwner(userId) && isValidId(userId);
+
+      // User-owned Products Subcollection
+      match /products/{productId} {
+        allow get: if isOwner(userId) && isValidId(productId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(productId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'productUid', 'identifierType', 'identifierValue',
+                           'name', 'brand', 'category', 'model', 'description', 'currency',
+                           'purchaseDate', 'retailer', 'warrantyProvider', 'warrantyStatus',
+                           'warrantyVerified', 'lostReported', 'recoveryStatus',
+                           'verificationStatus', 'documents', 'maintenanceHistory',
+                           'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'productUid', 'identifierType', 'identifierValue',
+                           'registrationNumber', 'name', 'brand', 'category', 'model',
+                           'description', 'purchasePrice', 'currency', 'purchaseDate',
+                           'retailer', 'warrantyProvider', 'warrantyStartDate',
+                           'warrantyExpiryDate', 'warrantyStatus', 'warrantyVerified',
+                           'lostReported', 'recoveryStatus', 'lastReportedLocation',
+                           'reportedAt', 'verificationStatus', 'verificationSource',
+                           'documents', 'maintenanceHistory', 'createdAt', 'updatedAt'
+                         ]) &&
+                         isValidProduct(incoming(), userId);
+
+        allow update: if isOwner(userId) &&
+                         isValidId(productId) &&
+                         incoming().userId == existing().userId &&
+                         incoming().productUid == existing().productUid &&
+                         incoming().createdAt == existing().createdAt &&
+                         isValidProduct(incoming(), userId) &&
+                         (
+                           // Action: Toggle Recovery / Lost Status
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'lostReported', 'recoveryStatus', 'lastReportedLocation', 'reportedAt', 'updatedAt'
+                           ]) ||
+                           // Action: Update Maintenance History
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'maintenanceHistory', 'updatedAt'
+                           ]) ||
+                           // Action: Edit Product Details / Warranty / Documents
+                           incoming().diff(existing()).affectedKeys().hasOnly([
+                             'identifierType', 'identifierValue', 'name', 'brand', 'category',
+                             'model', 'description', 'purchasePrice', 'purchaseDate',
+                             'retailer', 'warrantyProvider', 'warrantyStartDate',
+                             'warrantyExpiryDate', 'warrantyStatus', 'warrantyVerified',
+                             'documents', 'updatedAt'
+                           ])
+                         );
+
+        allow delete: if isOwner(userId) && isValidId(productId);
+      }
+
+      // User-owned Privacy Requests Subcollection
+      match /privacyRequests/{requestId} {
+        allow get: if isOwner(userId) && isValidId(requestId);
+        allow list: if isOwner(userId);
+
+        allow create: if isOwner(userId) &&
+                         isValidId(requestId) &&
+                         incoming().keys().hasAll([
+                           'userId', 'requestCode', 'type', 'description',
+                           'status', 'submittedAt', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().keys().hasOnly([
+                           'userId', 'requestCode', 'type', 'description',
+                           'status', 'submittedAt', 'createdAt', 'updatedAt'
+                         ]) &&
+                         incoming().status == 'SUBMITTED' &&
+                         isValidPrivacyRequest(incoming(), userId);
+
+        allow update: if false;
+        allow delete: if isOwner(userId) && isValidId(requestId);
+      }
+    }
+  }
+}
